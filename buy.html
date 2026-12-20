@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" data-referral-env="production">
+<head>
+<meta name="robots" content="noindex">
+<script>if (new URLSearchParams(location.search).get("env") === "sandbox") document.documentElement.dataset.referralEnv = "sandbox";</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HANS Station Pro checkout</title>
+<meta name="description" content="Continue to the HANS Station Pro checkout.">
+<link rel="icon" href="icon.png">
+<style>:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#151318;color:#f4f1f5;font:17px/1.6 "Segoe UI",Inter,system-ui,sans-serif}
+a{color:#ff9a9f}a:focus-visible{outline:3px solid #ff9a9f;outline-offset:3px}
+header,main>section,footer{padding:clamp(28px,5vw,60px) max(5vw,18px)}header>*,section>*,footer>*{max-width:1080px;margin-inline:auto}
+.top{display:flex;gap:12px;align-items:center;font-weight:800;letter-spacing:.04em}.top b{display:grid;place-items:center;width:36px;height:36px;border:1px solid #f05b64;border-radius:10px;background:#3a2027;font-size:20px}
+.top a{margin-left:auto;font-weight:500;letter-spacing:0}
+header{background:#2a1c22}.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,5vw,64px);align-items:center;padding-top:clamp(20px,4vw,44px)}
+h1{font-size:clamp(34px,5.4vw,54px);line-height:1.05;margin:0 0 18px;letter-spacing:-.02em}h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin-block:0 16px}h3{margin:0 0 6px;font-size:19px}
+p{max-width:68ch}section>p,footer>p{max-width:1080px;padding-right:max(0px,calc(100% - 68ch))}.hero svg{width:100%;height:auto;display:block}.note{color:#d8a347}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px clamp(20px,5vw,64px)}ul{margin:0;padding-left:1.15em}li{margin:6px 0}
+.price{background:#201d24}.price strong{display:block;font-size:30px;line-height:1.2}
+footer{background:#0f0d11;color:#c9c1cc;font-size:15px}
+.doc{max-width:760px;margin:auto;padding:36px 18px 70px}.doc h1{font-size:36px}.doc h2{font-size:22px;margin:34px 0 8px}.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid #49404b;padding:9px 10px 9px 0;text-align:left;vertical-align:top}
+@media(max-width:700px){.hero,.two{grid-template-columns:minmax(0,1fr)}}
+.consent{position:fixed;left:12px;right:12px;bottom:12px;z-index:10;max-width:760px;margin:auto;padding:16px 18px;border:1px solid #f05b64;border-radius:12px;background:#201d24;box-shadow:0 10px 30px #000a}
+.consent h2{font-size:19px;margin:0 0 6px}.consent p{margin:0 0 12px;font-size:15px}.consent[hidden]{display:none}
+.choice{display:flex;gap:10px;flex-wrap:wrap}.choice button,.cta{font:inherit;font-weight:700;padding:10px 18px;border-radius:9px;border:1px solid #ff9a9f;background:#3a2027;color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+.choice button{min-width:120px}.choice button:focus-visible,.cta:focus-visible,.linklike:focus-visible{outline:3px solid #ff9a9f;outline-offset:3px}
+.linklike{font:inherit;background:none;border:0;padding:0;color:#ff9a9f;text-decoration:underline;cursor:pointer}.linklike[hidden]{display:none}
+.cta[aria-disabled="true"]{opacity:.6;cursor:progress}.test[hidden],.cta[hidden]{display:none}.test{background:#d8a347;color:#151318;padding:6px 10px;border-radius:6px;font-weight:700;display:inline-block}</style>
+</head>
+<body>
+<main class="doc"><p><a href="index.html">HANS Station</a></p>
+<p class="test" id="test-mode" hidden>TEST MODE: Polar sandbox. No real money is charged.</p>
+<h1 id="plan-title">HANS Station Pro</h1>
+<p><strong id="plan-price"></strong></p>
+<p id="plan-note"></p>
+<p><a id="checkout" class="cta" aria-disabled="true">PREPARING CHECKOUT…</a></p>
+<p id="referral-status" role="status" aria-live="polite"></p>
+<p id="plan-choice" hidden><a class="cta" href="buy.html?plan=monthly">$1.99 a month</a> &nbsp; <a class="cta" href="buy.html?plan=lifetime">$24.99 once</a></p>
+<p>Checkout is run by Polar, our merchant of record. Polar takes the payment and emails you the license key. Enter the key in HANS Station under Pro. First payment refunded in full if you ask within 14 days.</p>
+<p><button type="button" id="referral-settings" class="linklike" hidden>Referral tracking settings</button></p>
+</main>
+<div id="referral-consent" class="consent" role="region" aria-labelledby="referral-consent-title" hidden>
+<h2 id="referral-consent-title">Referral tracking</h2>
+<p>If someone sent you a referral link, HANS Station can credit that person when you buy Pro. This needs a script from Affixo, our referral service. It keeps a visitor ID in this browser for up to 90 days, and Affixo receives your internet address and a hashed device identifier. Nothing is loaded unless you accept. You can buy HANS Station Pro with either choice. <a href="privacy.html">Privacy policy</a></p>
+<div class="choice"><button type="button" id="referral-reject">Reject</button><button type="button" id="referral-accept">Accept</button></div>
+</div>
+<script>
+(() => {
+  "use strict";
+  const CONFIG = {"keys": {"production": "", "sandbox": "pk_43a9be86269340b99294a41271a3cf77"}, "scriptBase": "https://go.affixo.dev/sa.js?w=", "timeoutMs": 6000};
+  const STORE = "hans-referral-consent";
+  const env = document.documentElement.dataset.referralEnv === "sandbox" ? "sandbox" : "production";
+  const key = CONFIG.keys[env] || "";
+  const banner = document.getElementById("referral-consent"), settings = document.getElementById("referral-settings");
+  const listeners = [];
+  let state = "off", loading = null;
+  const read = () => { try { return localStorage.getItem(STORE) || ""; } catch (_) { return ""; } };
+  const write = value => { try { localStorage.setItem(STORE, value); } catch (_) {} };
+  const emit = next => { state = next; for (const listener of listeners) listener(next); };
+  function load() {
+    if (loading) return loading;
+    emit("loading");
+    loading = new Promise(resolve => {
+      const timer = setTimeout(() => resolve(false), CONFIG.timeoutMs);
+      const done = ok => { clearTimeout(timer); resolve(ok); };
+      const script = document.createElement("script");
+      script.async = true;
+      script.src = CONFIG.scriptBase + encodeURIComponent(key);
+      script.onerror = () => done(false);
+      script.onload = () => {
+        if (typeof window.Affixo?.ready !== "function") return done(false);
+        Promise.resolve(window.Affixo.ready()).then(id => done(Boolean(id)), () => done(false));
+      };
+      document.head.append(script);
+    }).then(ok => { emit(ok ? "ready" : "failed"); return ok; });
+    return loading;
+  }
+  function choose(value) {
+    const wasLoaded = Boolean(loading);
+    write(value);
+    banner.hidden = true;
+    settings.focus();
+    if (value === "accepted") void load();
+    else if (wasLoaded) location.reload(); // stop the running script; nothing loads again
+    else emit("rejected");
+  }
+  window.HANSReferralConsent = Object.freeze({ onChange(listener) { listeners.push(listener); listener(state); } });
+  if (!key) { banner.remove(); settings.remove(); return; }
+  settings.hidden = false;
+  settings.addEventListener("click", () => { banner.hidden = false; document.getElementById(read() === "accepted" ? "referral-accept" : "referral-reject").focus(); });
+  document.getElementById("referral-accept").addEventListener("click", () => choose("accepted"));
+  document.getElementById("referral-reject").addEventListener("click", () => choose("rejected"));
+  const stored = read();
+  if (stored === "accepted") void load();
+  else if (stored === "rejected") emit("rejected");
+  else { banner.hidden = false; emit("undecided"); }
+})();
+</script>
+<script>
+(() => {
+  "use strict";
+  const LINKS = {"production": {"monthly": "https://buy.polar.sh/polar_cl_CZS4ZRPkzcIgPlxTDfIQpXewaABOEfY8zWG1n2f5QWZ", "lifetime": "https://buy.polar.sh/polar_cl_ER7zpCpb6124W7MKOHcCyC7MDUfepr4fVHrtD1zn5Lk"}, "sandbox": {"monthly": "https://sandbox-api.polar.sh/v1/checkout-links/polar_cl_ywB4sUZJQPJznbVfSOWRPVcPua9uzcUlnOl9d05bWJX/redirect", "lifetime": "https://sandbox-api.polar.sh/v1/checkout-links/polar_cl_g1emxTmMS0noH8rZwe6BBPEWxDufIF7cQLDwC2cgDuh/redirect"}};
+  const PLANS = {
+    monthly: { title: "HANS Station Pro, monthly", price: "$1.99 a month", note: "Renews every month until you cancel. Pro stays on until the end of the paid month." },
+    lifetime: { title: "HANS Station Pro, lifetime", price: "$24.99 once", note: "One payment, no renewal." }
+  };
+  const query = new URLSearchParams(location.search);
+  const env = document.documentElement.dataset.referralEnv === "sandbox" ? "sandbox" : "production";
+  const plan = Object.hasOwn(PLANS, query.get("plan")) ? query.get("plan") : "";
+  const $ = id => document.getElementById(id);
+  const button = $("checkout"), status = $("referral-status");
+  if (env === "sandbox") $("test-mode").hidden = false;
+  if (!plan) {
+    $("plan-title").textContent = "Choose HANS Station Pro";
+    $("plan-price").textContent = "";
+    $("plan-note").textContent = "";
+    button.hidden = true;
+    $("plan-choice").hidden = false;
+    return;
+  }
+  $("plan-title").textContent = PLANS[plan].title;
+  $("plan-price").textContent = PLANS[plan].price;
+  $("plan-note").textContent = PLANS[plan].note;
+  const MESSAGES = {
+    off: "",
+    undecided: "Referral tracking is off unless you accept it. You can buy with either choice.",
+    rejected: "Referral tracking is off. Your purchase works normally, but no referral can be credited for it.",
+    loading: "Starting referral tracking. One moment.",
+    ready: "Referral tracking is on in this browser. If you arrived through a referral link, the referral program can credit it.",
+    failed: "Referral tracking could not start; it may be blocked in this browser. You can still buy normally, but no referral can be credited for this purchase."
+  };
+  window.HANSReferralConsent.onChange(state => {
+    const wait = state === "loading";
+    if (wait) button.removeAttribute("href"); else button.setAttribute("href", LINKS[env][plan]);
+    button.setAttribute("aria-disabled", String(wait));
+    button.textContent = wait ? "PREPARING CHECKOUT…" : "CONTINUE TO CHECKOUT";
+    status.textContent = MESSAGES[state] || "";
+  });
+})();
+</script>
+</body>
+</html>
