@@ -50,8 +50,9 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <script>
 (() => {
   "use strict";
-  const CONFIG = {"keys": {"production": "", "sandbox": "pk_43a9be86269340b99294a41271a3cf77"}, "scriptBase": "https://go.affixo.dev/sa.js?w=", "timeoutMs": 6000};
+  const CONFIG = {"keys": {"production": "pk_43a9be86269340b99294a41271a3cf77", "sandbox": "pk_43a9be86269340b99294a41271a3cf77"}, "scriptBase": "https://go.affixo.dev/sa.js?w=", "timeoutMs": 6000};
   const STORE = "hans-referral-consent";
+  const AFFIXO_KEYS = ["_sa_vid", "_sa_creds", "_sa_test"];
   const env = document.documentElement.dataset.referralEnv === "sandbox" ? "sandbox" : "production";
   const key = CONFIG.keys[env] || "";
   const banner = document.getElementById("referral-consent"), settings = document.getElementById("referral-settings");
@@ -59,6 +60,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
   let state = "off", loading = null;
   const read = () => { try { return localStorage.getItem(STORE) || ""; } catch (_) { return ""; } };
   const write = value => { try { localStorage.setItem(STORE, value); } catch (_) {} };
+  const forgetAffixo = () => { for (const k of AFFIXO_KEYS) { try { localStorage.removeItem(k); } catch (_) {} } };
   const emit = next => { state = next; for (const listener of listeners) listener(next); };
   function load() {
     if (loading) return loading;
@@ -81,6 +83,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
   function choose(value) {
     const wasLoaded = Boolean(loading);
     write(value);
+    if (value === "rejected") forgetAffixo();
     banner.hidden = true;
     settings.focus();
     if (value === "accepted") void load();
@@ -95,7 +98,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
   document.getElementById("referral-reject").addEventListener("click", () => choose("rejected"));
   const stored = read();
   if (stored === "accepted") void load();
-  else if (stored === "rejected") emit("rejected");
+  else if (stored === "rejected") { forgetAffixo(); emit("rejected"); } // also clears keys a still-running script wrote before the reload
   else { banner.hidden = false; emit("undecided"); }
 })();
 </script>

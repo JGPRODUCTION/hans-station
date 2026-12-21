@@ -20,7 +20,13 @@ p{max-width:68ch}section>p,footer>p{max-width:1080px;padding-right:max(0px,calc(
 footer{background:#0f0d11;color:#c9c1cc;font-size:15px}
 .doc{max-width:760px;margin:auto;padding:36px 18px 70px}.doc h1{font-size:36px}.doc h2{font-size:22px;margin:34px 0 8px}.scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid #49404b;padding:9px 10px 9px 0;text-align:left;vertical-align:top}
-@media(max-width:700px){.hero,.two{grid-template-columns:minmax(0,1fr)}}</style>
+@media(max-width:700px){.hero,.two{grid-template-columns:minmax(0,1fr)}}
+.consent{position:fixed;left:12px;right:12px;bottom:12px;z-index:10;max-width:760px;margin:auto;padding:16px 18px;border:1px solid #f05b64;border-radius:12px;background:#201d24;box-shadow:0 10px 30px #000a}
+.consent h2{font-size:19px;margin:0 0 6px}.consent p{margin:0 0 12px;font-size:15px}.consent[hidden]{display:none}
+.choice{display:flex;gap:10px;flex-wrap:wrap}.choice button,.cta{font:inherit;font-weight:700;padding:10px 18px;border-radius:9px;border:1px solid #ff9a9f;background:#3a2027;color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+.choice button{min-width:120px}.choice button:focus-visible,.cta:focus-visible,.linklike:focus-visible{outline:3px solid #ff9a9f;outline-offset:3px}
+.linklike{font:inherit;background:none;border:0;padding:0;color:#ff9a9f;text-decoration:underline;cursor:pointer}.linklike[hidden]{display:none}
+.cta[aria-disabled="true"]{opacity:.6;cursor:progress}.test[hidden],.cta[hidden]{display:none}.test{background:#d8a347;color:#151318;padding:6px 10px;border-radius:6px;font-weight:700;display:inline-block}</style>
 </head>
 <body>
 <header>
@@ -38,13 +44,73 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <ul><li><strong>Standard:</strong> timed rounds of any length</li><li><strong>Ladder:</strong> stages with different lengths</li><li><strong>Memory:</strong> look, then draw from memory</li><li><strong>Imagination:</strong> written prompts instead of photos</li></ul>
 <ul><li>Your own folders and ZIP collections, with the optional Windows program PoseBridge</li><li>Pinterest references held on screen</li><li>Journal with your time per day, week and month</li><li>Photo History and Drawing Gallery</li></ul></div></section>
 <section class="price"><h2>Pro adds more image sources</h2><p>Pro lets you import single images, capture images on other websites, and use Browser Mode, Screenshot Mode, Filter Mode and Live Practice outside Pinterest.</p><div class="two">
-<div><strong>$1.99 a month</strong>Renews until you cancel. Pro stays on until the end of the paid month.</div><div><strong>$24.99 once</strong>One payment, no renewal.</div></div>
+<div><strong>$1.99 a month</strong>Renews until you cancel. Pro stays on until the end of the paid month.<p><a class="cta" href="buy.html?plan=monthly">BUY PRO MONTHLY</a></p></div><div><strong>$24.99 once</strong>One payment, no renewal.<p><a class="cta" href="buy.html?plan=lifetime">BUY PRO LIFETIME</a></p></div></div>
 <p>Prices in US dollars, plus tax where it applies. Polar sells Pro as merchant of record, takes the payment and sends you a license key. One license is for one person, on all of that person's computers. First payment refunded in full if you ask within 14 days.</p></section>
 <section><h2>What you need</h2><div class="two"><div><h3>Firefox 140 or newer</h3><p>On a computer. HANS Station does not run on phones or in private windows.</p></div>
 <div><h3>Optional Windows companions</h3><p>HANS PoseBridge adds folders on your PC, ZIP collections and a reference archive. HANS Task Manager Companion (TASS) keeps HANS windows on top. Training in Firefox works without them. <a href="https://github.com/JGPRODUCTION/hans-station/releases/tag/companions-2.1.5-1.1.2">Download page</a></p></div></div></section>
-<section class="price"><h2>Your work stays on your computer</h2><p>HANS Station has no server of its own, no advertising and no usage tracking. Some features send something to another service when you use them, such as ChatGPT or Polar. The privacy policy lists each one.</p>
+<section class="price"><h2>Your work stays on your computer</h2><p>HANS Station has no server of its own, no advertising and no usage tracking. Some features send something to another service when you use them, such as ChatGPT or Polar. This website uses referral tracking only if you accept it. The privacy policy lists each one.</p>
 <p><a href="privacy.html">Privacy policy</a> &nbsp; <a href="license.html">License agreement</a></p></section></main>
 <footer><p>Questions, billing or refunds: <a href="mailto:hansstation.support@gmail.com">hansstation.support@gmail.com</a></p>
-<p>Created by Ambrosio Wilde. © 2026 Joel Guillen. HANS Station is not affiliated with or endorsed by Mozilla, Pinterest, Google, OpenAI, PoseMaker or Polar. Their names belong to their owners.</p></footer>
+<p>Created by Ambrosio Wilde. © 2026 Joel Guillen. HANS Station is not affiliated with or endorsed by Mozilla, Pinterest, Google, OpenAI, PoseMaker or Polar. Their names belong to their owners.</p><p><button type="button" id="referral-settings" class="linklike" hidden>Referral tracking settings</button></p></footer>
+<div id="referral-consent" class="consent" role="region" aria-labelledby="referral-consent-title" hidden>
+<h2 id="referral-consent-title">Referral tracking</h2>
+<p>If someone sent you a referral link, HANS Station can credit that person when you buy Pro. This needs a script from Affixo, our referral service. It keeps a visitor ID in this browser for up to 90 days, and Affixo receives your internet address and a hashed device identifier. Nothing is loaded unless you accept. You can buy HANS Station Pro with either choice. <a href="privacy.html">Privacy policy</a></p>
+<div class="choice"><button type="button" id="referral-reject">Reject</button><button type="button" id="referral-accept">Accept</button></div>
+</div>
+<script>
+(() => {
+  "use strict";
+  const CONFIG = {"keys": {"production": "pk_43a9be86269340b99294a41271a3cf77", "sandbox": "pk_43a9be86269340b99294a41271a3cf77"}, "scriptBase": "https://go.affixo.dev/sa.js?w=", "timeoutMs": 6000};
+  const STORE = "hans-referral-consent";
+  const AFFIXO_KEYS = ["_sa_vid", "_sa_creds", "_sa_test"];
+  const env = document.documentElement.dataset.referralEnv === "sandbox" ? "sandbox" : "production";
+  const key = CONFIG.keys[env] || "";
+  const banner = document.getElementById("referral-consent"), settings = document.getElementById("referral-settings");
+  const listeners = [];
+  let state = "off", loading = null;
+  const read = () => { try { return localStorage.getItem(STORE) || ""; } catch (_) { return ""; } };
+  const write = value => { try { localStorage.setItem(STORE, value); } catch (_) {} };
+  const forgetAffixo = () => { for (const k of AFFIXO_KEYS) { try { localStorage.removeItem(k); } catch (_) {} } };
+  const emit = next => { state = next; for (const listener of listeners) listener(next); };
+  function load() {
+    if (loading) return loading;
+    emit("loading");
+    loading = new Promise(resolve => {
+      const timer = setTimeout(() => resolve(false), CONFIG.timeoutMs);
+      const done = ok => { clearTimeout(timer); resolve(ok); };
+      const script = document.createElement("script");
+      script.async = true;
+      script.src = CONFIG.scriptBase + encodeURIComponent(key);
+      script.onerror = () => done(false);
+      script.onload = () => {
+        if (typeof window.Affixo?.ready !== "function") return done(false);
+        Promise.resolve(window.Affixo.ready()).then(id => done(Boolean(id)), () => done(false));
+      };
+      document.head.append(script);
+    }).then(ok => { emit(ok ? "ready" : "failed"); return ok; });
+    return loading;
+  }
+  function choose(value) {
+    const wasLoaded = Boolean(loading);
+    write(value);
+    if (value === "rejected") forgetAffixo();
+    banner.hidden = true;
+    settings.focus();
+    if (value === "accepted") void load();
+    else if (wasLoaded) location.reload(); // stop the running script; nothing loads again
+    else emit("rejected");
+  }
+  window.HANSReferralConsent = Object.freeze({ onChange(listener) { listeners.push(listener); listener(state); } });
+  if (!key) { banner.remove(); settings.remove(); return; }
+  settings.hidden = false;
+  settings.addEventListener("click", () => { banner.hidden = false; document.getElementById(read() === "accepted" ? "referral-accept" : "referral-reject").focus(); });
+  document.getElementById("referral-accept").addEventListener("click", () => choose("accepted"));
+  document.getElementById("referral-reject").addEventListener("click", () => choose("rejected"));
+  const stored = read();
+  if (stored === "accepted") void load();
+  else if (stored === "rejected") { forgetAffixo(); emit("rejected"); } // also clears keys a still-running script wrote before the reload
+  else { banner.hidden = false; emit("undecided"); }
+})();
+</script>
 </body>
 </html>
