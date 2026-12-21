@@ -1,7 +1,12 @@
 {
   "addons": {
     "hans-station-07@hans-station": {
-      "updates": []
+      "updates": [
+        {
+          "version": "2.4.10.232",
+          "update_link": "https://github.com/JGPRODUCTION/hans-station/releases/download/v2.4.10.232/hans-station-2.4.10.232.xpi"
+        }
+      ]
     }
   }
 }
