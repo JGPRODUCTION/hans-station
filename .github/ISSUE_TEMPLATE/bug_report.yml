@@ -1,0 +1,99 @@
+name: Bug report
+description: Report a problem with the HANS Station Firefox extension.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Before Reporting a Bug
+        Please include the following information in your GitHub issue:
+
+        * HANS Version: Which version are you using?
+        * Firefox Version: Which browser version?
+        * Problem Description: What happened?
+        * Expected Behavior: What should have happened?
+        * Steps to Reproduce: What actions caused the problem?
+        * Frequency: Does it happen every time, occasionally, or randomly?
+        * Additional Information: Screenshots, error messages, or other relevant details.
+        * Diagnostic Report: Attach your HANS Station diagnostic TXT file, if available.
+
+        ### Not sure how to write a technical bug report?
+        You can describe the problem in your own words to an AI assistant, such as ChatGPT, and ask it to organize your explanation into the format above. You can then copy the generated report directly into GitHub.
+
+        Please review AI-generated reports for accuracy before submitting. Never include passwords, private keys, or other sensitive personal information.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What went wrong?
+      description: Describe the problem in your own words.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: What did you do just before the problem appeared? If you are not sure, leave this blank.
+      placeholder: |
+        1. Open ...
+        2. Click ...
+        3. See ...
+    validations:
+      required: false
+
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: How often does it happen?
+      options:
+        - Not sure
+        - Every time
+        - Sometimes
+        - It happened once
+    validations:
+      required: true
+
+  - type: input
+    id: hans-version
+    attributes:
+      label: HANS Station version
+      description: "Optional. In Firefox, open the menu, choose Add-ons and themes, then select HANS Station."
+      placeholder: "Example: 2.4.10.232"
+    validations:
+      required: false
+
+  - type: input
+    id: firefox-version
+    attributes:
+      label: Firefox version
+      description: "Optional. In Firefox, open the menu, choose Help, then About Firefox."
+    validations:
+      required: false
+
+  - type: dropdown
+    id: diagnostic-available
+    attributes:
+      label: Do you have a diagnostic report?
+      options:
+        - "No"
+        - "Yes"
+        - Not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional information
+      description: Anything else that might help.
+    validations:
+      required: false
