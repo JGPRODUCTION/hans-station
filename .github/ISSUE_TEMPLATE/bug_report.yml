@@ -67,7 +67,7 @@ body:
     attributes:
       label: HANS Station version
       description: "Optional. In Firefox, open the menu, choose Add-ons and themes, then select HANS Station."
-      placeholder: "Example: 2.4.10.232"
+      placeholder: "Example: 2.4.10.247"
     validations:
       required: false
 
