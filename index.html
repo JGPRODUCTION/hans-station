@@ -34,7 +34,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 .choice{display:flex;gap:10px;flex-wrap:wrap}.choice button,.cta{font:inherit;font-weight:700;padding:10px 18px;border-radius:9px;border:1px solid #ff9a9f;background:#3a2027;color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
 .choice button{min-width:120px}.choice button:focus-visible,.cta:focus-visible,.linklike:focus-visible{outline:3px solid #ff9a9f;outline-offset:3px}
 .linklike{font:inherit;background:none;border:0;padding:0;color:#ff9a9f;text-decoration:underline;cursor:pointer}.linklike[hidden]{display:none}
-.cta[aria-disabled="true"]{opacity:.6;cursor:progress}.test[hidden],.cta[hidden]{display:none}.test{background:#d8a347;color:#151318;padding:6px 10px;border-radius:6px;font-weight:700;display:inline-block}.alt{background:#201d24}.shot{margin:0 auto}.mid>.shot{max-width:820px;margin-left:max(0px,calc((100% - 1080px)/2))}.shot a{display:block;border-radius:12px}.shot img{display:block;width:100%;height:auto;border:1px solid #49404b;border-radius:12px;background:#0f0d11}.shot figcaption{color:#c9c1cc;font-size:15px;margin-top:8px}
+.cta[aria-disabled="true"]{opacity:.6;cursor:progress}.test[hidden],.cta[hidden]{display:none}.test{background:#d8a347;color:#151318;padding:6px 10px;border-radius:6px;font-weight:700;display:inline-block}.alt{background:#201d24}.shot{margin:0 auto}.mid>.shot{max-width:820px;margin-left:max(0px,calc((100% - 1080px)/2))}.shot a{display:block;border-radius:12px}.shot video{display:block;width:100%;height:auto;border:1px solid #49404b;border-radius:12px;background:#0f0d11}header>.shot+.shot{margin-top:clamp(20px,3vw,32px)}.shot img{display:block;width:100%;height:auto;border:1px solid #49404b;border-radius:12px;background:#0f0d11}.shot figcaption{color:#c9c1cc;font-size:15px;margin-top:8px}
 .intro{padding-top:clamp(20px,4vw,44px)}.intro+.shot{margin-top:clamp(20px,3vw,32px)}section>.shot{margin-top:24px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:16px clamp(20px,4vw,48px);align-items:center;margin-top:clamp(28px,4vw,48px)}.row p{margin:0}.row:nth-of-type(even)>.shot{order:-1}.row:nth-of-type(even){grid-template-columns:minmax(0,2.2fr) minmax(0,1fr)}.small{max-width:420px;width:100%;margin-inline:auto}
 @media(max-width:700px){.row,.row:nth-of-type(even){grid-template-columns:minmax(0,1fr)}.row:nth-of-type(even)>.shot{order:0}}.mid>.shot.pro{margin-top:28px;margin-bottom:24px;max-width:640px}ol{margin-block:0;padding-left:1.3em}section>h3{margin:24px auto 6px}.mid>p+.two{margin-top:24px}</style>
@@ -51,6 +51,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 <p>You'll see a list of permissions. HANS Station needs them to save the pictures you choose, show drawing reminders and work with its optional Windows programs. HANS Station doesn't send your browsing to us or anyone else.</p>
 <p class="note">You need Firefox 140 or newer on a computer. HANS Station does not update by itself. You choose when to install a new version.</p>
 </div>
+<figure class="shot"><video id="demo" controls muted preload="none" playsinline poster="images/demo-poster.webp" width="1920" height="1080" aria-label="HANS Station demo video, 1 minute 12 seconds, no sound"><source src="video/hans-station-demo-web.mp4" type="video/mp4"></video><figcaption>See HANS Station in 72 seconds. No sound.</figcaption></figure>
 <figure class="shot"><a href="images/main-studio-environment.webp"><img src="images/main-studio-environment.webp" width="1920" height="974" alt="A pose reference, a pencil study open in Microsoft Paint, and the HANS Station controller with a running timer, side by side"></a><figcaption>A Standard session beside Microsoft Paint. HANS Station holds the reference and the time; you draw in the program you like, or on paper. Screens on this page show demo references, drawings and practice history.</figcaption></figure></header>
 <main><section class="mid"><h2>Choose how you want to train</h2><p>Start from one screen. It shows today's practice, this week, this month, and the four training modes.</p>
 <h3>Browser Mode: practice while you browse Pinterest</h3><p>Browser Mode is free. The pins you open become the references of your session, so you do not have to download and sort pictures first.</p>
@@ -147,6 +148,21 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
   if (stored === "accepted") void load();
   else if (stored === "rejected") { forgetAffixo(); emit("rejected"); } // also clears keys a still-running script wrote before the reload
   else { banner.hidden = false; emit("undecided"); }
+})();
+</script>
+<script>
+// The silent demo starts when it is half in view and pauses when it leaves. A visitor who pauses it stays in charge.
+(() => {
+  const video = document.getElementById("demo");
+  if (!video || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let inView = false, stoppedByVisitor = false;
+  video.addEventListener("pause", () => { if (inView && !video.ended) stoppedByVisitor = true; });
+  video.addEventListener("play", () => { stoppedByVisitor = false; });
+  new IntersectionObserver(([entry]) => {
+    inView = entry.intersectionRatio >= 0.5;
+    if (!inView) video.pause();
+    else if (!stoppedByVisitor && !video.ended) video.play().catch(() => {});
+  }, { threshold: [0, 0.5] }).observe(video);
 })();
 </script>
 </body>
